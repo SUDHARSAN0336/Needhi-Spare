@@ -1,0 +1,41 @@
+
+[[redirects]]
+  from = "/api/hello"
+  to = "/.netlify/functions/hello"
+  status = 401
+  force = true
+
+
+
+[[redirects]]
+from = "/old-page"
+to = "/new-page"
+status = 301
+
+[[redirects]]
+from = "/about-us"
+to = "/about"
+status = 302
+
+[[redirects]]
+from = "/blog/*"
+to = "/new-blog/:splat"
+status = 301
+
+[[headers]]
+for = "/*"
+  [headers.values]
+  Cache-Control = "no-cache"
+  X-Content-Type-Options = "nosniff"
+
+[[headers]]
+for = "/images/*"
+  [headers.values]
+  Cache-Control = "max-age=31536000, immutable"
+
+[[headers]]
+for = "/api/*"
+  [headers.values]
+  Access-Control-Allow-Origin = "*"
+  Access-Control-Allow-Methods = "GET, POST, PUT, DELETE, OPTIONS"
+  Access-Control-Allow-Headers = "Content-Type"
